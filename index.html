@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Blaster</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hud">
+        <div>
+          <p class="eyebrow">Arcade Field</p>
+          <h1>Space Blaster</h1>
+          <p class="subtitle">
+            Steer the triangle ship with <span>WASD</span> and fire with
+            <span>Space</span>.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="label">Lives</span>
+            <strong id="lives">3</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-shell">
+        <canvas
+          id="game"
+          width="960"
+          height="600"
+          aria-label="Space Blaster game area"
+        ></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow">Ready Pilot?</p>
+            <h2 id="overlay-title">Launch Run</h2>
+            <p id="overlay-text">
+              Hold the lower flight lane, dodge incoming sky-beasts, and blast
+              them before they reach you.
+            </p>
+            <button id="start-button" type="button">Start Game</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
+
+
