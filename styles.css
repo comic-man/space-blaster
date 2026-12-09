@@ -25,7 +25,6 @@ body {
     radial-gradient(circle at top, rgba(43, 90, 160, 0.45), transparent 32%),
     radial-gradient(circle at bottom left, rgba(251, 133, 0, 0.2), transparent 28%),
     linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
-  overflow: hidden;
 }
 
 body::before,
@@ -147,6 +146,23 @@ canvas {
   background:
     radial-gradient(circle at 50% 0%, rgba(48, 129, 212, 0.2), transparent 34%),
     linear-gradient(180deg, #071224 0%, #030910 100%);
+}
+
+.leaderboard {
+  margin-top: 18px;
+  padding: 16px 24px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.leaderboard ol {
+  columns: 2 8rem;
+  margin-bottom: 0;
+}
+
+.leaderboard ol:empty {
+  display: none;
 }
 
 .overlay {

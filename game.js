@@ -7,6 +7,10 @@ const overlayEl = document.getElementById("overlay");
 const overlayTitleEl = document.getElementById("overlay-title");
 const overlayTextEl = document.getElementById("overlay-text");
 const startButton = document.getElementById("start-button");
+const highScoreList = document.getElementById("high-scores");
+const scoreStorageKey = "space-blaster-high-scores";
+const maxHighScores = 8;
+let highScores = readHighScores();
 
 const state = {
   running: false,
@@ -72,10 +76,45 @@ function startGame() {
 
 function endGame() {
   state.running = false;
+  saveHighScore(state.score);
   overlayTitleEl.textContent = "Game Over";
   overlayTextEl.textContent = `Your score: ${state.score}. Press start to fly again.`;
   startButton.textContent = "Play Again?";
   overlayEl.hidden = false;
+  startButton.focus();
+}
+
+function readHighScores() {
+  try {
+    const scores = JSON.parse(localStorage.getItem(scoreStorageKey));
+    return Array.isArray(scores)
+      ? scores.filter((score) => Number.isSafeInteger(score) && score > 0)
+          .sort((a, b) => b - a).slice(0, maxHighScores)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHighScore(score) {
+  if (score <= 0) return;
+
+  highScores = [...highScores, score].sort((a, b) => b - a).slice(0, maxHighScores);
+  try {
+    localStorage.setItem(scoreStorageKey, JSON.stringify(highScores));
+  } catch {
+    // Keep scores available for this session when storage is blocked.
+  }
+  renderHighScores();
+}
+
+function renderHighScores() {
+  highScoreList.replaceChildren(...highScores.map((score) => {
+    const item = document.createElement("li");
+    item.textContent = score.toLocaleString();
+    return item;
+  }));
+  document.getElementById("high-scores-empty").hidden = highScores.length > 0;
 }
 
 function updateHud() {
@@ -459,6 +498,7 @@ function frame(timestamp) {
 }
 
 window.addEventListener("keydown", (event) => {
+  if (!state.running) return;
   const key = event.key.toLowerCase();
 
   if (["w", "a", "s", "d", " "].includes(key) || event.code === "Space") {
@@ -481,6 +521,8 @@ window.addEventListener("keyup", (event) => {
   }
 });
 
+window.addEventListener("blur", () => state.keys.clear());
+
 startButton.addEventListener("click", () => {
   overlayTitleEl.textContent = "Launch Run";
   overlayTextEl.textContent =
@@ -491,6 +533,7 @@ startButton.addEventListener("click", () => {
 
 initializeStars();
 resetGame();
+renderHighScores();
 render();
 requestAnimationFrame(frame);
 

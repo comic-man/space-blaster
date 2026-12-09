@@ -1,41 +1,23 @@
 # Space Blaster
 
-Space Blaster is a small arcade-style shooter project with both a browser build and a Python build.
+An arcade shooter with a browser edition and a Python desktop edition.
 
-## Run (Browser)
+## Browser edition
 
-1. Open `index.html` in a browser.
-2. Or run a local server from this folder and open the served page.
+[Play Space Blaster](https://comic-man.github.io/space-blaster/), or serve the repository locally with `python -m http.server 8000` and visit http://localhost:8000.
 
-Example with Python:
+- **W / A / S / D** moves the ship within the lower flight lane.
+- **Space** fires.
+- Select **Start Game** to begin and **Play Again?** after a run.
 
-```bash
-python -m http.server 8000
-```
+The browser edition saves the top eight nonzero scores in local storage for this browser and site.
 
-Then open `http://localhost:8000`.
+## Python desktop edition
 
-## Run (Python)
+Use Python 3 with Tkinter and run `python space_blaster.py`. On Windows you can also run `launch_space_blaster.bat`.
 
-1. Ensure Python 3 is installed.
-2. Start the game with:
-
-```bash
-python space_blaster.py
-```
-
-Or on Windows, run:
-
-```bat
-launch_space_blaster.bat
-```
-
-## Files
-
-- `index.html`, `styles.css`, `game.js`: browser version
-- `space_blaster.py`: Python version
-- `leaderboard.json`: score persistence data
+The desktop edition uses the same movement and firing controls. If your score qualifies, enter your pilot name and press **Enter** to save it to the desktop leaderboard in `leaderboard.json` next to the script.
 
 ## License
 
-This project is licensed under the MIT License. See `LICENSE` for details.
+[MIT](LICENSE)
